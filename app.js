@@ -1,6 +1,7 @@
 // app.js
 require('dotenv').config();
-require('./appserver/models/db'); // ← DB
+// Initialize DB connection (handled in appserver/models/db.js)
+require('./appserver/models/db'); // establishes mongoose connection
 
 const express = require('express');
 const path = require('path');

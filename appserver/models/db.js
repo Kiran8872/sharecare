@@ -1,17 +1,18 @@
 // models/db.js
 const mongoose = require('mongoose');
+require('dotenv').config();
 
+// load models
 require('./user.model');
 require('./donation.model');
 require('./volunteer.model');
 require('./contact.model');
-// require('./adoption.model'); // if exists
+// require('./adoption.model'); // if you have this model
 
-const dbURI = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/sharecare';
+// Use the Render env variable if available, else fallback to local
+const dbURI = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/sharecare';
 
-mongoose.connect(dbURI, {
-  useNewUrlParser: true,
-  useUnifiedTopology: true
-})
-  .then(() => console.log('MongoDB Connected'))
-  .catch(err => console.error('DB Error:', err));
+// connect
+mongoose.connect(dbURI)
+  .then(() => console.log('✅ MongoDB Connected Successfully'))
+  .catch(err => console.error('❌ DB Connection Error:', err));
